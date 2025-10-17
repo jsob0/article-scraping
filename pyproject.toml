@@ -1,0 +1,43 @@
+# poetry
+# https://python-poetry.org/docs/pyproject/
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.12"
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^4.3.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+# black
+# https://black.readthedocs.io/en/stable/usage_and_configuration/the_basics.html
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+include = '\.pyi?$'
+
+# isort
+# https://pycqa.github.io/isort/docs/configuration/config_files.html
+
+[tool.isort]
+profile = "black"
+line_length = 88
+multi_line_output = 3
+include_trailing_comma = true
+
+# flake8
+# https://flake8.pycqa.org/en/latest/user/configuration.html
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = [
+    "E501",
+    "E203",
+    "W503"
+]
