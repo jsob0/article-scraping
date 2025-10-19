@@ -57,7 +57,7 @@ $ python ./manage.py runserver
 
 By default, the API will be available at `http://127.0.0.1:8000/`.
 
-## Running the scraper
+### Running the scraper
 
 The scraper is available as a Django management command:
 
@@ -65,13 +65,37 @@ The scraper is available as a Django management command:
 $ python ./manage.py scrape_articles
 ```
 
-### Command behavior
+#### Command execution
 
 1. It retrieves the list of URLs from the `ARTICLE_URLS` setting and fetches the HTML content using `article.services.playwright_fetcher.PlaywrightFetcher`.
    - The `playwright` library is used because some articles are Single-Page Applications or use Client-Side Rendering.
 2. The article content is processed with the `newspaper4k` library and then saved or updated in the `Article` model.
    - `newspaper4k` extracts the main article text, ignoring irrelevant parts such as tables of contents or comments.
 3. If the checksum (SHA256 of title + HTML + URL) changes, the existing record is updated.
+
+## Running with Docker
+
+You can also run the entire application using Docker without installing Python or Playwright manually. The container is configured to automatically run database migrations and scrape articles on startup.
+
+1. Build the Docker image:
+
+```bash
+$ docker build -t article-scraping .
+```
+
+2. Run the container using Docker Compose:
+
+```bash
+$ docker compose up --build
+```
+
+When the container starts, it will automatically:
+
+1. Apply database migrations (`python manage.py migrate`).
+2. Scrape articles from the URLs defined in your `ARTICLE_URLS` setting (`python manage.py scrape_articles`).
+3. Start the Django development server.
+
+The API will be available at `http://127.0.0.1:8000/`.
 
 ## API - available endpoints
 
